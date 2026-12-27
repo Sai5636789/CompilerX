@@ -15,3 +15,4 @@ std::string astJson(const Node& n,int ind=0);
 void printTree(const Node& n,int d=0);
 std::string readFile(const std::string& p);
 }
+namespace cx { void semanticCheck(const Node& prog,const std::string& src,const std::string& file); std::string emitLLVM(const Node& prog); }
