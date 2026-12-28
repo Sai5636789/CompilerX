@@ -14,7 +14,7 @@ static int runCmd(std::vector<std::string> args,int timeoutSec=0){
 }
 int main(int argc,char**argv){
  if(argc>=2&&std::string(argv[1])=="doctor"){auto c=cx::capabilities();std::cout<<cx::capabilitiesJson(c)<<"\n";std::cerr<<"eBPF: "<<(c.ebpfUsable?"usable":("blocked: "+c.ebpfBlocker))<<"\nfallback backend: procfs+rusage"<<(c.strace?"+strace":"")<<" (NOT eBPF)\n";return 0;}
- if(argc<3){std::cerr<<"usage: compilerx <tokens|ast|check|ir|asm|compile|run|profile|doctor> file.cx [--json] [-O0|-O2] [-o out] [--no-strace]\n";return 2;}
+ if(argc<3){std::cerr<<"usage: compilerx <tokens|ast|check|ir|asm|compile|run|profile|compare|doctor> file.cx [--json] [-O0..-O3] [-o out] [--no-strace] [--runs N]\n";return 2;}
  std::string cmd=argv[1],file=argv[2],opt="-O0",out;
  for(int i=3;i<argc;i++){std::string a=argv[i];if(a.rfind("-O",0)==0)opt=a;else if(a=="-o"&&i+1<argc)out=argv[++i];}
  try{auto src=cx::readFile(file);auto toks=cx::lex(src,file);
@@ -27,6 +27,8 @@ int main(int argc,char**argv){
   bool hasMain=false;for(auto&f:ast->kids)if(f->name=="main"&&f->type=="int"&&f->kids.size()==1)hasMain=true;
   if(!hasMain){std::cerr<<"error: program needs fn main() -> int\n";return 1;}
   std::string ir=cx::emitLLVM(*ast);
+  if(cmd=="compare"){int runs=5;for(int i=3;i+1<argc;i++)if(std::string(argv[i])=="--runs")runs=atoi(argv[i+1]);
+   std::cout<<cx::compareOptimizationJson(ir,file,runs)<<"\n";return 0;}
   if(cmd=="ir"){std::cout<<ir;return 0;}
   if(cmd=="compile"||cmd=="asm"||cmd=="run"||cmd=="profile"){
    std::string ll="/tmp/compilerx-"+std::to_string(getpid())+".ll";{std::ofstream f(ll);f<<ir;}

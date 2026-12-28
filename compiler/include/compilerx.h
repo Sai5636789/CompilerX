@@ -24,4 +24,5 @@ struct SyscallStat{std::string name;long calls=0,errors=0;double seconds=0;};
 std::vector<SyscallStat> parseStraceSummary(const std::string& text);
 std::string profileBinaryJson(const std::string& binary,const std::string& source,bool useStrace);
 std::string jsonEscape(const std::string& s);
+std::string compareOptimizationJson(const std::string& ir,const std::string& source,int runs);
 }
