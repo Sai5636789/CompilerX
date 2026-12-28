@@ -16,3 +16,12 @@ void printTree(const Node& n,int d=0);
 std::string readFile(const std::string& p);
 }
 namespace cx { void semanticCheck(const Node& prog,const std::string& src,const std::string& file); std::string emitLLVM(const Node& prog); }
+namespace cx {
+struct Capabilities{std::string kernel,arch,ebpfBlocker,unprivilegedBpfDisabled,perfEventParanoid;
+ bool ebpfUsable=false,btfVmlinux=false,bpffs=false,strace=false,perf=false,bpftool=false,bpftrace=false,libbpfHeaders=false;};
+Capabilities capabilities(); std::string capabilitiesJson(const Capabilities& c);
+struct SyscallStat{std::string name;long calls=0,errors=0;double seconds=0;};
+std::vector<SyscallStat> parseStraceSummary(const std::string& text);
+std::string profileBinaryJson(const std::string& binary,const std::string& source,bool useStrace);
+std::string jsonEscape(const std::string& s);
+}
