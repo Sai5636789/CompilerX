@@ -23,3 +23,9 @@ Studio basic: studio/index.html static viewer (no CDN/backend/in-browser compile
 Example: examples/loop.cx (2M-iteration loop, prints 95998893).
 Verified: CTest 7/7 (frontend, semantic_codegen, e2e, observability, profile_e2e, optimization_compare, compare_studio_e2e). compare loop --runs 5: semantics_preserved=true, stdout 95998893 at all levels, median run ms O0 8.92 / O1 4.29 / O2 5.01 / O3 4.26 (single local measurement, startup included), binary 16096B O0 vs 16000B O1-O3. Studio data JSON validated, studio JS node --check ok. Day 1-3 behavior preserved (factorial 3628800).
 Next Day 5: correctness/differential tests, benchmarks, docs, demos, final report.
+
+## Correctness, benchmarks, final report (2026-12-29) — done locally
+Differential tests: tests/differential.sh in CTest — factorial/fibonacci/loop, edge cases (INT64_MIN/-1 wrap, INT64_MIN%-1=0, wrapping overflow, short-circuit avoiding div/mod traps, recursion depth 50000 sum=1250025000, shadowing, exit code 7), div0/mod0 traps, while/if/else; identical stdout+stderr/exit at -O0..-O3 and equal to spec expected; type-error/undefined rejected.
+Benchmarks: scripts/benchmark.py (measured only, startup included, labeled) -> benchmarks/results.json + docs/benchmarks.md. loop.cx 10 runs/level: median ms O0 8.962 / O1 4.315 / O2 4.603 / O3 4.395, binary 16096B O0 vs 16000B O1-O3, semantics_preserved=true all programs; factorial/fibonacci ~1ms startup-dominated, no speedup claimed.
+Demo/docs: scripts/demo.sh end-to-end (captured docs/demo-output.txt), scripts/doctor.sh, README final pass, docs/final-report.md honest implemented/partial/blocked split (eBPF load, Rust collector, SvelteKit, perf, ARM64 not claimed).
+Verified: CTest 8/8 (added differential).

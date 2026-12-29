@@ -1,0 +1,29 @@
+== CompilerX demo ==
+date_utc: 2026-12-29T17:45:47Z
+Linux 7.0.0-58-generic x86_64
+-- check + compile factorial at -O2, run native ELF
+ok: examples/factorial.cx parsed + type-checked (2 functions)
+wrote /tmp/tmp.qtZWRXBVaI/factorial (-O2)
+/tmp/tmp.qtZWRXBVaI/factorial: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=98a42b5e169b7af1e29e739a339d35e7c4d62460, for GNU/Linux 3.2.0, not stripped
+3628800
+-- run fibonacci
+610
+-- compare loop.cx at -O0..-O3 (3 runs each, startup included)
+semantics_preserved: True
+-O0 median_ms=9.107 binary_bytes=16096 stdout=95998893
+-O1 median_ms=4.461 binary_bytes=16000 stdout=95998893
+-O2 median_ms=4.675 binary_bytes=16000 stdout=95998893
+-O3 median_ms=4.478 binary_bytes=16000 stdout=95998893
+-- profile factorial (fallback backend, labeled in JSON)
+backend: procfs+rusage+strace (fallback, NOT eBPF)
+exit_code: 0 stdout: 3628800
+max_rss_kb: 1492 wall_ms: 1.755
+syscalls: 34 via strace -f -c
+-- doctor (live capability probe)
+{"kernel":"7.0.0-58-generic","arch":"x86_64","ebpf_usable":false,"ebpf_blocker":"bpf(BPF_MAP_CREATE) failed: Operation not permitted","btf_vmlinux":true,"bpffs_mounted":false,"unprivileged_bpf_disabled":"2","perf_event_paranoid":"4","tools":{"strace":true,"perf":false,"bpftool":false,"bpftrace":false,"libbpf_headers":false}}
+eBPF: blocked: bpf(BPF_MAP_CREATE) failed: Operation not permitted
+fallback backend: procfs+rusage+strace (NOT eBPF)
+-- studio data
+wrote studio/data/{ast,compare,profile}.json for examples/loop.cx
+serve: python3 -m http.server -d studio 8000
+demo ok
