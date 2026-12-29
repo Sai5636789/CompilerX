@@ -1,0 +1,177 @@
+{
+  "schema": "compilerx.benchmarks/1",
+  "generated_at_utc": "2026-12-29T17:45:47.563686+00:00",
+  "machine": {
+    "system": "Linux",
+    "release": "7.0.0-58-generic",
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "clang": "Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)"
+  },
+  "runs_per_level": 10,
+  "method": "compilerx compare: same emitted LLVM IR compiled by clang at -O0/-O1/-O2/-O3; compile_ms is one measured clang invocation, run_median_ms/run_min_ms are wall time over the runs and include process startup. Short programs are startup-dominated; only loop.cx is long enough for level deltas to mean much. No perf counters; single machine, single session.",
+  "results": [
+    {
+      "schema": "compilerx.compare/1",
+      "source": "examples/factorial.cx",
+      "backend": "clang/LLVM -O0..-O3 on emitted IR",
+      "runs_per_level": 10,
+      "semantics_preserved": true,
+      "note": "wall time includes process startup; use a loop-heavy program and more runs for meaningful deltas. No perf counters: perf is unavailable in this VM.",
+      "levels": [
+        {
+          "level": "-O0",
+          "compile_ok": true,
+          "compile_ms": 77.0424,
+          "binary_bytes": 16040,
+          "asm_bytes": 2819,
+          "run_median_ms": 1.05491,
+          "run_min_ms": 0.923776,
+          "exit_code": 0,
+          "stdout": "3628800\n"
+        },
+        {
+          "level": "-O1",
+          "compile_ok": true,
+          "compile_ms": 79.8217,
+          "binary_bytes": 16040,
+          "asm_bytes": 1881,
+          "run_median_ms": 1.04071,
+          "run_min_ms": 0.890416,
+          "exit_code": 0,
+          "stdout": "3628800\n"
+        },
+        {
+          "level": "-O2",
+          "compile_ok": true,
+          "compile_ms": 86.1176,
+          "binary_bytes": 16040,
+          "asm_bytes": 2888,
+          "run_median_ms": 1.04883,
+          "run_min_ms": 0.858297,
+          "exit_code": 0,
+          "stdout": "3628800\n"
+        },
+        {
+          "level": "-O3",
+          "compile_ok": true,
+          "compile_ms": 87.7129,
+          "binary_bytes": 16040,
+          "asm_bytes": 2888,
+          "run_median_ms": 0.962543,
+          "run_min_ms": 0.841743,
+          "exit_code": 0,
+          "stdout": "3628800\n"
+        }
+      ]
+    },
+    {
+      "schema": "compilerx.compare/1",
+      "source": "examples/fibonacci.cx",
+      "backend": "clang/LLVM -O0..-O3 on emitted IR",
+      "runs_per_level": 10,
+      "semantics_preserved": true,
+      "note": "wall time includes process startup; use a loop-heavy program and more runs for meaningful deltas. No perf counters: perf is unavailable in this VM.",
+      "levels": [
+        {
+          "level": "-O0",
+          "compile_ok": true,
+          "compile_ms": 74.9725,
+          "binary_bytes": 16032,
+          "asm_bytes": 2789,
+          "run_median_ms": 1.06341,
+          "run_min_ms": 0.930936,
+          "exit_code": 0,
+          "stdout": "610\n"
+        },
+        {
+          "level": "-O1",
+          "compile_ok": true,
+          "compile_ms": 81.2486,
+          "binary_bytes": 16032,
+          "asm_bytes": 2010,
+          "run_median_ms": 0.920165,
+          "run_min_ms": 0.867952,
+          "exit_code": 0,
+          "stdout": "610\n"
+        },
+        {
+          "level": "-O2",
+          "compile_ok": true,
+          "compile_ms": 82.2092,
+          "binary_bytes": 16032,
+          "asm_bytes": 2003,
+          "run_median_ms": 0.964182,
+          "run_min_ms": 0.872679,
+          "exit_code": 0,
+          "stdout": "610\n"
+        },
+        {
+          "level": "-O3",
+          "compile_ok": true,
+          "compile_ms": 83.1646,
+          "binary_bytes": 16032,
+          "asm_bytes": 2003,
+          "run_median_ms": 0.983264,
+          "run_min_ms": 0.909825,
+          "exit_code": 0,
+          "stdout": "610\n"
+        }
+      ]
+    },
+    {
+      "schema": "compilerx.compare/1",
+      "source": "examples/loop.cx",
+      "backend": "clang/LLVM -O0..-O3 on emitted IR",
+      "runs_per_level": 10,
+      "semantics_preserved": true,
+      "note": "wall time includes process startup; use a loop-heavy program and more runs for meaningful deltas. No perf counters: perf is unavailable in this VM.",
+      "levels": [
+        {
+          "level": "-O0",
+          "compile_ok": true,
+          "compile_ms": 71.114,
+          "binary_bytes": 16096,
+          "asm_bytes": 3292,
+          "run_median_ms": 8.96231,
+          "run_min_ms": 8.57252,
+          "exit_code": 0,
+          "stdout": "95998893\n"
+        },
+        {
+          "level": "-O1",
+          "compile_ok": true,
+          "compile_ms": 81.2982,
+          "binary_bytes": 16000,
+          "asm_bytes": 2646,
+          "run_median_ms": 4.31487,
+          "run_min_ms": 4.12269,
+          "exit_code": 0,
+          "stdout": "95998893\n"
+        },
+        {
+          "level": "-O2",
+          "compile_ok": true,
+          "compile_ms": 90.8622,
+          "binary_bytes": 16000,
+          "asm_bytes": 7528,
+          "run_median_ms": 4.60276,
+          "run_min_ms": 4.2568,
+          "exit_code": 0,
+          "stdout": "95998893\n"
+        },
+        {
+          "level": "-O3",
+          "compile_ok": true,
+          "compile_ms": 111.089,
+          "binary_bytes": 16000,
+          "asm_bytes": 7528,
+          "run_median_ms": 4.39538,
+          "run_min_ms": 4.13347,
+          "exit_code": 0,
+          "stdout": "95998893\n"
+        }
+      ]
+    }
+  ]
+}
